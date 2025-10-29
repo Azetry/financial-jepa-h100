@@ -1,0 +1,216 @@
+# Deployment Configuration for Financial JEPA on H100
+
+inference:
+  # Batching
+  batch_size: 32
+  max_batch_size: 128
+  batch_timeout_ms: 50
+  dynamic_batching: true
+
+  # Performance
+  num_workers: 4
+  use_cuda_graphs: true
+  use_multi_stream: true
+  num_streams: 4
+
+  # Memory
+  cache_size_mb: 1024
+  pin_memory: true
+  memory_pool_size: 4096
+
+  # Monitoring
+  enable_monitoring: true
+  log_interval: 100
+  profile_enabled: false
+
+h100_optimization:
+  # Precision settings
+  use_fp8: true
+  use_fp16: true
+  use_tf32: true
+
+  # CUDA optimizations
+  use_cuda_graphs: true
+  graph_pool_size: 10
+  use_multi_stream: true
+  num_streams: 4
+
+  # Memory optimization
+  memory_pool_size_mb: 4096
+  use_pinned_memory: true
+  prefetch_factor: 2
+
+  # TensorRT
+  use_tensorrt: false
+  trt_precision: "fp8"
+  trt_workspace_size: 1073741824  # 1GB
+
+  # Batching
+  dynamic_batching: true
+  max_batch_size: 128
+  optimal_batch_sizes: [1, 2, 4, 8, 16, 32, 64, 128]
+
+  # NCCL for multi-GPU
+  use_nccl: true
+  nccl_backend: "nccl"
+
+  # Profiling
+  enable_profiling: false
+  profile_with_nvtx: true
+
+api:
+  # Server settings
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: false
+
+  # Rate limiting
+  rate_limit_enabled: true
+  rate_limit_requests: 100
+  rate_limit_window: 60  # seconds
+
+  # CORS
+  cors_enabled: true
+  cors_origins: ["*"]
+
+  # Authentication (optional)
+  auth_enabled: false
+  api_key_header: "X-API-Key"
+
+  # Logging
+  log_level: "INFO"
+  log_file: "./logs/api.log"
+
+streamlit:
+  # Server settings
+  port: 8501
+  host: "0.0.0.0"
+
+  # UI settings
+  theme: "dark"
+  wide_mode: true
+
+  # Features
+  enable_gpu_monitor: true
+  enable_pattern_detection: true
+  enable_multi_timeframe: true
+  enable_anomaly_detection: false
+
+  # Refresh settings
+  auto_refresh_gpu: true
+  gpu_refresh_interval: 2  # seconds
+
+  # Cache settings
+  cache_ttl: 300  # seconds
+
+monitoring:
+  # Prometheus metrics
+  prometheus_enabled: false
+  prometheus_port: 9090
+
+  # Grafana
+  grafana_enabled: false
+  grafana_port: 3000
+
+  # Logging
+  log_level: "INFO"
+  log_format: "json"
+  log_file: "./logs/app.log"
+  log_rotation: "daily"
+  log_retention_days: 30
+
+  # Alerts
+  alerts_enabled: false
+  alert_thresholds:
+    gpu_temperature: 85
+    gpu_memory_percent: 95
+    latency_ms: 100
+    error_rate: 0.05
+
+docker:
+  # Base image
+  base_image: "nvidia/cuda:12.1.0-cudnn8-runtime-ubuntu22.04"
+
+  # Python version
+  python_version: "3.10"
+
+  # CUDA settings
+  cuda_version: "12.1"
+  cudnn_version: "8.9"
+
+  # Container settings
+  shm_size: "16gb"
+  gpu_count: "all"
+
+  # Volumes
+  volumes:
+    - "./cache:/app/cache"
+    - "./logs:/app/logs"
+    - "./checkpoints:/app/checkpoints"
+
+  # Environment
+  environment:
+    CUDA_VISIBLE_DEVICES: "0,1"
+    NVIDIA_VISIBLE_DEVICES: "all"
+    NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+
+triton:
+  # Model repository
+  model_repository: "./triton_models"
+
+  # Server settings
+  http_port: 8000
+  grpc_port: 8001
+  metrics_port: 8002
+
+  # Model configuration
+  model_name: "financial_jepa"
+  model_version: 1
+
+  # Batching
+  dynamic_batching:
+    preferred_batch_size: [1, 8, 16, 32]
+    max_queue_delay_microseconds: 100
+
+  # Instance groups
+  instance_groups:
+    - count: 2
+      kind: "KIND_GPU"
+      gpus: [0, 1]
+
+  # Optimization
+  optimization:
+    input_pinned_memory: true
+    output_pinned_memory: true
+    cuda_graph: true
+
+production:
+  # Deployment mode
+  mode: "production"  # development, staging, production
+
+  # High availability
+  replicas: 2
+  load_balancing: "round_robin"
+  health_check_interval: 30  # seconds
+
+  # Auto-scaling
+  auto_scaling_enabled: true
+  min_replicas: 1
+  max_replicas: 4
+  target_gpu_utilization: 70
+
+  # Backup and recovery
+  backup_enabled: true
+  backup_interval: "daily"
+  backup_retention_days: 7
+
+  # Security
+  ssl_enabled: true
+  ssl_cert_path: "/etc/ssl/certs/cert.pem"
+  ssl_key_path: "/etc/ssl/private/key.pem"
+
+  # Database
+  db_enabled: false
+  db_type: "postgresql"
+  db_connection_pool: 10

@@ -1,0 +1,14 @@
+# Development tools
+ipdb>=0.13.13
+pre-commit>=3.3.3
+autopep8>=2.0.2
+pylint>=2.17.5
+
+# NVIDIA profiling tools
+nvidia-pyindex
+nvidia-tensorrt
+torch-tensorrt>=2.0.0
+
+# Documentation
+sphinx>=7.0.0
+sphinx-rtd-theme>=2.0.0

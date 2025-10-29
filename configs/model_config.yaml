@@ -1,0 +1,141 @@
+# Model Configuration for Financial JEPA on H100
+
+jepa:
+  # Model architecture
+  encoder_model: "vit_large_patch16_224"
+  hidden_dim: 1024
+  predictor_dim: 512
+  num_heads: 16
+  depth: 24
+  mlp_ratio: 4.0
+
+  # JEPA specific
+  mask_ratio: 0.3
+  mask_type: "block"
+  min_mask_patches: 16
+  max_mask_patches: 64
+  aspect_ratio_min: 0.3
+  aspect_ratio_max: 3.0
+
+  # Pattern detection
+  num_patterns: 24
+  pattern_threshold: 0.7
+
+  # Training
+  use_fp8: true
+  use_flash_attention: true
+  use_cuda_graphs: true
+  compile_model: true
+
+  # Image settings
+  img_size: 224
+  patch_size: 16
+  in_channels: 3
+
+  # Device
+  device: "cuda:0"
+  multi_gpu: false
+
+pattern_detector:
+  # Model settings
+  use_jepa_features: true
+  feature_dim: 1024
+  hidden_dim: 512
+  num_patterns: 24
+
+  # Detection thresholds
+  confidence_threshold: 0.7
+  min_pattern_length: 5
+  max_pattern_length: 50
+
+  # GPU settings
+  use_gpu: true
+  device: "cuda:0"
+
+  # Advanced features
+  use_multi_scale: true
+  scales: [5, 10, 20, 50]
+  use_attention: true
+
+  # Pattern-specific settings
+  pattern_params:
+    head_shoulders:
+      shoulder_ratio: 0.8
+    double_top:
+      similarity_threshold: 0.9
+    triangle:
+      convergence_rate: 0.05
+
+data:
+  # Data sources
+  symbols: ["NVDA", "AAPL", "GOOGL", "MSFT", "AMZN", "TSLA", "META"]
+  timeframes: ["1h", "1d", "1w", "1m"]
+  lookback_days: 365
+
+  # Chart settings
+  chart_width: 224
+  chart_height: 224
+  chart_style: "candle"
+  include_volume: true
+
+  # Technical indicators
+  indicators: ["SMA", "EMA", "RSI", "MACD", "BB", "ATR", "STOCH"]
+  indicator_params:
+    SMA:
+      periods: [20, 50, 200]
+    EMA:
+      periods: [12, 26]
+    RSI:
+      period: 14
+    MACD:
+      fast: 12
+      slow: 26
+      signal: 9
+    BB:
+      period: 20
+      std: 2
+    ATR:
+      period: 14
+    STOCH:
+      k_period: 14
+      d_period: 3
+
+  # GPU settings
+  use_gpu: true
+  gpu_device: 0
+  pin_memory: true
+
+  # Caching
+  cache_dir: "./cache"
+  enable_cache: true
+
+  # Preprocessing
+  normalize: true
+  augment: true
+  augmentation_prob: 0.5
+
+chart:
+  # Chart dimensions
+  width: 224
+  height: 224
+  dpi: 100
+
+  # Chart style
+  style: "candle"
+  theme: "dark"
+
+  # Chart elements
+  show_volume: true
+  show_indicators: ["SMA_20", "SMA_50", "Volume"]
+  show_patterns: true
+  show_grid: true
+
+  # Time settings
+  max_candles: 100
+
+  # GPU rendering
+  use_gpu: true
+  render_backend: "matplotlib"
+
+  # Output format
+  output_format: "tensor"
