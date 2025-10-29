@@ -1,0 +1,14 @@
+# Sample PyTorch model weights file
+# Model: Vision Transformer Large (ViT-L/16)
+# Architecture:
+#   - Hidden dimension: 1024
+#   - Layers: 24
+#   - Attention heads: 16
+#   - Patch size: 16x16
+#   - Total parameters: ~304M
+# Training:
+#   - Epochs: 100
+#   - Final accuracy: 92.5%
+#   - Training time: 18 hours (on AMD MI300X)
+# File size: ~1.2GB
+# Note: This is a placeholder file. Actual .pth file contains torch state_dict

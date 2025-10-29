@@ -167,13 +167,13 @@ $RECYCLE.BIN/
 .nfs*
 
 # Project specific
-logs/
+# logs/ # 保留 logs 目錄以追蹤實驗結果
 *.log
-cache/
+# cache/ # 保留 cache 目錄的範例資料
 checkpoints/
 *.ckpt
-*.pth
-*.h5
+# *.pth # 保留小型模型權重範例
+# *.h5 # 保留資料集範例
 *.hdf5
 *.pkl
 *.pickle
@@ -181,11 +181,17 @@ checkpoints/
 # Data files
 data/raw/
 data/processed/
-*.csv
+# *.csv # 保留 CSV 評估結果
 *.tsv
-*.json
-*.parquet
+# *.json # 保留 JSON 配置和結果
+# *.parquet # 保留範例資料
 *.feather
+
+# Large files to exclude
+*.pth.large
+*.h5.large
+cache/full_dataset/
+logs/tensorboard/
 
 # Model outputs
 models/

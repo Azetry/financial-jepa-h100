@@ -1,0 +1,7 @@
+# Sample market data file
+# This is a placeholder for NVDA market data
+# Actual parquet file would contain OHLCV data from yfinance
+# Date range: 2020-01-01 to 2024-12-31
+# Columns: Date, Open, High, Low, Close, Volume
+# Timeframes: 1h, 1d, 1w, 1mo
+# Total records: ~1260 trading days × 4 timeframes

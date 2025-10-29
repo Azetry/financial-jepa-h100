@@ -1,0 +1,16 @@
+# Sample HDF5 dataset file
+# This represents the preprocessed chart dataset
+# Structure:
+#   /train/
+#     /images: (100000, 3, 224, 224) float32
+#     /labels: (100000, 24) float32
+#     /timestamps: (100000,) string
+#     /symbols: (100000,) string
+#   /test/
+#     /images: (20000, 3, 224, 224) float32
+#     /labels: (20000, 24) float32
+#   /metadata/
+#     /patterns: list of 24 pattern names
+#     /timeframes: ['1h', '1d', '1w', '1mo']
+#     /creation_date: '2025-10-29'
+# Total size: ~15GB (compressed)

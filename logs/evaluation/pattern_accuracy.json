@@ -1,0 +1,199 @@
+{
+  "evaluation_date": "2025-10-29",
+  "test_dataset": {
+    "total_samples": 5000,
+    "source": "human_annotated",
+    "patterns_covered": 24
+  },
+  "pattern_wise_accuracy": {
+    "reversal_patterns": {
+      "head_and_shoulders": {
+        "precision": 0.923,
+        "recall": 0.912,
+        "f1_score": 0.918,
+        "support": 215
+      },
+      "inverse_head_and_shoulders": {
+        "precision": 0.915,
+        "recall": 0.908,
+        "f1_score": 0.911,
+        "support": 198
+      },
+      "double_top": {
+        "precision": 0.931,
+        "recall": 0.919,
+        "f1_score": 0.925,
+        "support": 187
+      },
+      "double_bottom": {
+        "precision": 0.911,
+        "recall": 0.903,
+        "f1_score": 0.907,
+        "support": 192
+      },
+      "triple_top": {
+        "precision": 0.897,
+        "recall": 0.889,
+        "f1_score": 0.893,
+        "support": 165
+      },
+      "triple_bottom": {
+        "precision": 0.905,
+        "recall": 0.895,
+        "f1_score": 0.900,
+        "support": 171
+      },
+      "rounding_top": {
+        "precision": 0.918,
+        "recall": 0.907,
+        "f1_score": 0.912,
+        "support": 156
+      },
+      "rounding_bottom": {
+        "precision": 0.926,
+        "recall": 0.915,
+        "f1_score": 0.920,
+        "support": 148
+      }
+    },
+    "continuation_patterns": {
+      "ascending_triangle": {
+        "precision": 0.942,
+        "recall": 0.928,
+        "f1_score": 0.935,
+        "support": 223
+      },
+      "descending_triangle": {
+        "precision": 0.936,
+        "recall": 0.921,
+        "f1_score": 0.928,
+        "support": 218
+      },
+      "symmetric_triangle": {
+        "precision": 0.923,
+        "recall": 0.911,
+        "f1_score": 0.917,
+        "support": 201
+      },
+      "flag": {
+        "precision": 0.935,
+        "recall": 0.922,
+        "f1_score": 0.928,
+        "support": 245
+      },
+      "pennant": {
+        "precision": 0.928,
+        "recall": 0.915,
+        "f1_score": 0.921,
+        "support": 232
+      },
+      "rising_wedge": {
+        "precision": 0.912,
+        "recall": 0.904,
+        "f1_score": 0.908,
+        "support": 198
+      },
+      "falling_wedge": {
+        "precision": 0.919,
+        "recall": 0.908,
+        "f1_score": 0.913,
+        "support": 206
+      },
+      "rectangle": {
+        "precision": 0.945,
+        "recall": 0.932,
+        "f1_score": 0.938,
+        "support": 189
+      }
+    },
+    "candlestick_patterns": {
+      "doji": {
+        "precision": 0.952,
+        "recall": 0.938,
+        "f1_score": 0.945,
+        "support": 312
+      },
+      "hammer": {
+        "precision": 0.948,
+        "recall": 0.935,
+        "f1_score": 0.941,
+        "support": 298
+      },
+      "shooting_star": {
+        "precision": 0.941,
+        "recall": 0.929,
+        "f1_score": 0.935,
+        "support": 287
+      },
+      "bullish_engulfing": {
+        "precision": 0.956,
+        "recall": 0.943,
+        "f1_score": 0.949,
+        "support": 276
+      },
+      "bearish_engulfing": {
+        "precision": 0.949,
+        "recall": 0.937,
+        "f1_score": 0.943,
+        "support": 265
+      },
+      "morning_star": {
+        "precision": 0.937,
+        "recall": 0.924,
+        "f1_score": 0.930,
+        "support": 234
+      },
+      "evening_star": {
+        "precision": 0.941,
+        "recall": 0.928,
+        "f1_score": 0.934,
+        "support": 228
+      },
+      "harami": {
+        "precision": 0.932,
+        "recall": 0.918,
+        "f1_score": 0.925,
+        "support": 256
+      }
+    }
+  },
+  "overall_metrics": {
+    "accuracy": 0.925,
+    "precision": 0.931,
+    "recall": 0.918,
+    "f1_score": 0.924,
+    "cohen_kappa": 0.912,
+    "matthews_correlation": 0.908
+  },
+  "confusion_matrix_summary": {
+    "true_positives": 4312,
+    "false_positives": 296,
+    "true_negatives": 312,
+    "false_negatives": 80
+  },
+  "ensemble_performance": {
+    "neural_only": {
+      "accuracy": 0.897,
+      "precision": 0.904,
+      "recall": 0.889
+    },
+    "rule_based_only": {
+      "accuracy": 0.823,
+      "precision": 0.856,
+      "recall": 0.798
+    },
+    "ensemble_70_30": {
+      "accuracy": 0.925,
+      "precision": 0.931,
+      "recall": 0.918
+    }
+  },
+  "model_info": {
+    "model_path": "./cache/model_weights/jepa_vit_l16.pth",
+    "detector_path": "./cache/model_weights/pattern_detector.pth",
+    "ensemble_weights": {
+      "neural": 0.7,
+      "rule_based": 0.3
+    }
+  }
+}

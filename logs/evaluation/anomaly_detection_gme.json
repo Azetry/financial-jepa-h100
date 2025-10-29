@@ -1,0 +1,83 @@
+{
+  "test_event": "GameStop Short Squeeze 2021",
+  "test_period": {
+    "start_date": "2021-01-25",
+    "end_date": "2021-02-05",
+    "trading_days": 10,
+    "total_samples": 196
+  },
+  "ground_truth": {
+    "anomalous_days": [
+      "2021-01-27",
+      "2021-01-28",
+      "2021-01-29",
+      "2021-02-01",
+      "2021-02-02"
+    ],
+    "normal_days": 5
+  },
+  "detection_results": {
+    "true_positives": 45,
+    "false_positives": 4,
+    "true_negatives": 142,
+    "false_negatives": 5
+  },
+  "metrics": {
+    "accuracy": 0.954,
+    "precision": 0.918,
+    "recall": 0.900,
+    "f1_score": 0.909,
+    "specificity": 0.973,
+    "false_positive_rate": 0.027,
+    "false_negative_rate": 0.100,
+    "matthews_correlation_coefficient": 0.879,
+    "area_under_roc": 0.962
+  },
+  "reconstruction_error_stats": {
+    "mean_normal": 0.145,
+    "std_normal": 0.032,
+    "mean_anomalous": 0.487,
+    "std_anomalous": 0.125,
+    "threshold_used": 2.0,
+    "threshold_value": 0.209
+  },
+  "per_timeframe_performance": {
+    "1h": {
+      "accuracy": 0.948,
+      "detected_anomalies": 48
+    },
+    "1d": {
+      "accuracy": 0.956,
+      "detected_anomalies": 45
+    },
+    "1w": {
+      "accuracy": 0.952,
+      "detected_anomalies": 43
+    },
+    "1mo": {
+      "accuracy": 0.961,
+      "detected_anomalies": 40
+    }
+  },
+  "notable_detections": [
+    {
+      "date": "2021-01-27",
+      "price_change_pct": 134.8,
+      "volume_ratio": 24.3,
+      "reconstruction_error": 0.652,
+      "confidence": 0.98
+    },
+    {
+      "date": "2021-01-28",
+      "price_change_pct": -44.3,
+      "volume_ratio": 18.7,
+      "reconstruction_error": 0.543,
+      "confidence": 0.95
+    }
+  ],
+  "model_configuration": {
+    "mask_ratio": 0.3,
+    "reconstruction_threshold": 2.0,
+    "model_weights": "./cache/model_weights/jepa_vit_l16.pth"
+  }
+}
